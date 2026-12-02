@@ -83,3 +83,68 @@ body {
 .loading-dot:nth-child(1) { animation-delay: 0s; }
 .loading-dot:nth-child(2) { animation-delay: 0.2s; }
 .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* Bee background (app/components/BeeBackground.tsx) */
+.bee-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.bee-flight {
+  position: absolute;
+  left: 0;
+  animation-name: bee-cross;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.bee-flight-reverse {
+  animation-name: bee-cross-reverse;
+}
+
+.bee-flight-reverse .bee-body {
+  transform: scaleX(-1);
+}
+
+.bee-bob {
+  animation: bee-bob 2.6s ease-in-out infinite;
+}
+
+.bee-wings {
+  transform-origin: 32px 30px;
+  animation: bee-flap 0.18s ease-in-out infinite alternate;
+}
+
+@keyframes bee-cross {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(calc(100vw + 60px)); }
+}
+
+@keyframes bee-cross-reverse {
+  from { transform: translateX(calc(100vw + 60px)); }
+  to { transform: translateX(-60px); }
+}
+
+@keyframes bee-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-18px) rotate(4deg); }
+}
+
+@keyframes bee-flap {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bee-flight,
+  .bee-bob,
+  .bee-wings {
+    animation: none;
+  }
+  .bee-flight { left: 8%; }
+  .bee-flight:nth-child(even) { left: auto; right: 8%; }
+}
